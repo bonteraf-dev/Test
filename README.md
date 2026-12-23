@@ -1,5 +1,7 @@
 # Geluidspeurder 🔊🕵️
 
+> In deze repo staat ook het mobiele spel [Katty en de Wilde Waslijn](katty/README.md).
+
 Een hulpmiddel voor **Het Geluid** van Qmusic. Het analyseert een opname van het geluid en doet een onderbouwde gok: een ranglijst met kansen, een uitleg van wat er te horen is, en (optioneel) een eindoordeel van Claude.
 
 ## Hoe het werkt

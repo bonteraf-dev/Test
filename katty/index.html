@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Katty en de Wilde Waslijn</title>
+<meta name="claude:search" content="Mobiel springspel voor één duim, in het Nederlands. Lapjeskat Katty springt op de daken over een waslijn die door een duif en een reiger wordt rondgezwaaid. Tik, houd vast of veeg, hang kledingstukken aan je lijn voor combinaties, en haal vijf daken. Roguelite, touwtjespringen, arcade, ritme, papierknipstijl.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#7fd1c7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Katty">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-scherm="titel">
+<canvas id="spel" aria-label="Speelveld. Tik om te springen."></canvas>
+
+<div id="hud" hidden>
+  <div class="tel" id="levensdoos"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M3 1l5 4h8l5-4v11c0 5-4 9-9 9s-9-4-9-9z" fill="#fff1dc"/><path d="M3 1l5 4h3c0 4-2 7-8 7z" fill="#4a3347"/><circle cx="8.4" cy="11.4" r="1.7" fill="#fff"/><circle cx="15.6" cy="11.4" r="1.7" fill="#2b1b2f"/><path d="M10.6 15h2.8L12 16.8z" fill="#ef7d86"/></svg><b id="levens"></b><span class="sr">levens</span></div>
+  <output id="score">0</output>
+  <div class="rechts"><div class="tel" id="visdoos"><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M18 8l7-6c-2 4-2 8 0 12z" fill="#35709b"/><path d="M1 8c6-9 13-9 19 0-6 9-13 9-19 0z" fill="#6cc0ea"/><circle cx="6.5" cy="6.8" r="1.6" fill="#1b2036"/></svg><b id="visaantal"></b><span class="sr">vis</span></div>
+  <button id="pauzeknop" aria-label="Pauze"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.4" height="14" rx="1.6"/><rect x="11.6" y="3" width="4.4" height="14" rx="1.6"/></svg></button></div>
+</div>
+<div id="hint" role="status" hidden></div>
+<div id="banner" role="status" hidden></div>
+
+<section class="scherm" id="titel" aria-label="Titelscherm">
+  <h1 class="logo" aria-label="Katty en de Wilde Waslijn"><span class="touw" aria-hidden="true"></span><span class="letters" aria-hidden="true"><i>K</i><i>a</i><i>t</i><i>t</i><i>y</i></span><small aria-hidden="true">en de Wilde Waslijn</small></h1>
+  <div class="onder">
+    <p id="record"></p>
+    <button class="knop" id="verder" hidden>Verder met je was</button>
+    <button class="knop" id="spelen">Spelen</button>
+    <div class="rij"><button class="knop half" id="dagwas">Dagwas<small id="dagbest"></small></button><button class="knop half" id="naar-kast">Kledingkast<small id="kasttal"></small></button></div>
+    <div class="rij"><button class="knop half" id="naar-stempels">Stempelkaart<small id="stempeltal"></small></button><button class="knop half" id="naar-instel">Instellingen<small>geluid en hulp</small></button></div>
+  </div>
+</section>
+
+<section class="scherm vel" id="rek" aria-labelledby="rektitel" hidden><div class="blad"><p class="hierna" id="rektitel"></p><div id="rekblad"></div></div></section>
+<section class="scherm vel" id="einde" aria-label="Uitslag" hidden><div class="blad"><div id="eindblad"></div><button class="knop" id="nog-eens">Nog een keer</button><div class="rij"><button class="knop stil" id="kopieer">Kopieer score</button><button class="knop stil" id="naar-titel">Titelscherm</button></div></div></section>
+<section class="scherm vel" id="pauze" aria-label="Pauze" hidden><div class="blad"><h1>Even pauze</h1><p class="uitleg" id="pauzeronde"></p><button class="knop" id="hervat">Verder springen</button><div class="rij"><button class="knop stil" id="pauze-instel">Instellingen</button><button class="knop stil" id="stoppen">Stoppen</button></div></div></section>
+<section class="scherm vel" id="kast" aria-label="Kledingkast" hidden><div class="blad"><div id="kastblad"></div><button class="knop plak" data-terug>Terug</button></div></section>
+<section class="scherm vel" id="stempels" aria-label="Stempelkaart" hidden><div class="blad"><div id="stempelblad"></div><button class="knop plak" data-terug>Terug</button></div></section>
+<section class="scherm vel" id="instel" aria-label="Instellingen" hidden><div class="blad"><div id="instelblad"></div><button class="knop plak" data-terug>Terug</button></div></section>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
